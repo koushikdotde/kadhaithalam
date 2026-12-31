@@ -1,371 +1,351 @@
 <!doctype html>
 <html lang="en">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <title>KadhaiThalam</title>
-    <meta name="claude:search"
-          content="KadhaiThalam is a story reading website that looks like a physical book or e-reader. A home page lists all the stories. Readers tap, click, swipe or use arrow keys to turn pages with a quick page-flip animation. It includes short sample stories in English and Tamil.">
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Tamil:wght@400;700&family=Cormorant+Garamond:wght@500;600&family=EB+Garamond:wght@400;500&display=swap"
-          rel="stylesheet">
-    <style>
-        :root{--desk:#d9e3df;--ink:#24201c;--paper:#fbf7ec;--cover:#0f4c5c;--gold:#e3b23c;--ui:#173a40;box-sizing:border-box;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
-        @media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--desk:#101a1c;--ink:#e6ddcc;--paper:#232120;--ui:#cfe0dc}}
-        :root[data-theme=dark]{color-scheme:dark;--desk:#101a1c;--ink:#e6ddcc;--paper:#232120;--ui:#cfe0dc}
-        *{box-sizing:border-box;margin:0}
-        html,body{height:100%}
-        body{background:var(--desk);color:var(--ui);font-family:"Noto Serif","Noto Serif Tamil",serif;display:flex;flex-direction:column;padding:10px;gap:10px}
-        header,footer{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
-        h1{font-size:1.25rem}
-        select,button{font:inherit;font-size:.9rem;color:var(--ui);background:transparent;border:1px solid currentColor;border-radius:4px;padding:6px 10px;cursor:pointer}
-        option{color:#000;background:#fff}
-        main{flex:1;min-height:0;display:flex;justify-content:center;align-items:center}
-        #book{position:relative;height:100%;max-height:700px;perspective:2200px;touch-action:pan-y;cursor:pointer;user-select:none;box-shadow:0 14px 30px #0005}
-        .page{position:absolute;top:0;bottom:0;background:var(--paper);color:var(--ink);padding:28px 26px 40px;overflow:hidden;line-height:1.75}
-        .page p{margin-bottom:.7em;overflow-wrap:break-word}
-        .page h2{font-size:1.25em;margin-bottom:.8em}
-        .page small{position:absolute;bottom:12px;left:0;right:0;text-align:center;opacity:.6}
-        .l{box-shadow:inset -18px 0 22px -18px #0006}
-        .r{box-shadow:inset 18px 0 22px -18px #0006}
-        .cover{background:var(--cover);color:var(--gold);display:flex;flex-direction:column;justify-content:center;text-align:center;border:8px double var(--gold)}
-        .cover h2{font-size:1.8em}
-        .leaf{position:absolute;top:0;bottom:0;transform-style:preserve-3d;z-index:2}
-        .leaf .page{left:0;width:100%;backface-visibility:hidden;-webkit-backface-visibility:hidden}
-        .leaf .back{transform:rotateY(180deg)}
-        #info{font-size:.9rem}
-        body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-        @media print{body{display:none!important}}
-        #resume{align-self:center;background:var(--cover);color:var(--gold);padding:10px 16px;border-radius:4px;text-decoration:none;text-align:center}
-        [hidden]{display:none!important}
-        #shelf{flex:1;min-height:0;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:18px;align-content:start;width:100%;max-width:800px;margin:0 auto;padding:8px}
-        #shelf a{aspect-ratio:2/3;background:var(--cover);color:var(--gold);border:6px double var(--gold);box-shadow:0 8px 16px #0004;display:flex;flex-direction:column;justify-content:center;text-align:center;padding:10px;gap:10px;text-decoration:none;overflow-wrap:anywhere}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>KadhaiThalam</title>
+<meta name="claude:search" content="KadhaiThalam is a story reading website that looks like a physical book or e-reader. A home page lists all the stories. Readers tap, click, swipe or use arrow keys to turn pages with a quick page-flip animation. It includes short sample stories in English and Tamil.">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Tamil:wght@400;700&family=Cormorant+Garamond:wght@500;600&family=EB+Garamond:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--desk:#d9e3df;--ink:#24201c;--paper:#fbf7ec;--cover:#0f4c5c;--gold:#e3b23c;--ui:#173a40;box-sizing:border-box;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--desk:#101a1c;--ink:#e6ddcc;--paper:#232120;--ui:#cfe0dc}}
+:root[data-theme=dark]{color-scheme:dark;--desk:#101a1c;--ink:#e6ddcc;--paper:#232120;--ui:#cfe0dc}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:var(--desk);color:var(--ui);font-family:"Noto Serif","Noto Serif Tamil",serif;display:flex;flex-direction:column;padding:10px;gap:10px}
+header,footer{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+h1{font-size:1.25rem}
+select,button{font:inherit;font-size:.9rem;color:var(--ui);background:transparent;border:1px solid currentColor;border-radius:4px;padding:6px 10px;cursor:pointer}
+option{color:#000;background:#fff}
+main{flex:1;min-height:0;display:flex;justify-content:center;align-items:center}
+#book{position:relative;height:100%;max-height:700px;perspective:2200px;touch-action:pan-y;cursor:pointer;user-select:none;box-shadow:0 14px 30px #0005}
+.page{position:absolute;top:0;bottom:0;background:var(--paper);color:var(--ink);padding:28px 26px 40px;overflow:hidden;line-height:1.75}
+.page p{margin-bottom:.7em;overflow-wrap:break-word}
+.page h2{font-size:1.25em;margin-bottom:.8em}
+.page small{position:absolute;bottom:12px;left:0;right:0;text-align:center;opacity:.6}
+.l{box-shadow:inset -18px 0 22px -18px #0006}
+.r{box-shadow:inset 18px 0 22px -18px #0006}
+.cover{background:var(--cover);color:var(--gold);display:flex;flex-direction:column;justify-content:center;text-align:center;border:8px double var(--gold)}
+.cover h2{font-size:1.8em}
+.leaf{position:absolute;top:0;bottom:0;transform-style:preserve-3d;z-index:2}
+.leaf .page{left:0;width:100%;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.leaf .back{transform:rotateY(180deg)}
+#info{font-size:.9rem}
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+@media print{body{display:none!important}}
+#resume{align-self:center;background:var(--cover);color:var(--gold);padding:10px 16px;border-radius:4px;text-decoration:none;text-align:center}
+[hidden]{display:none!important}
+#shelf{flex:1;min-height:0;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:18px;align-content:start;width:100%;max-width:800px;margin:0 auto;padding:8px}
+#shelf a{aspect-ratio:2/3;background:var(--cover);color:var(--gold);border:6px double var(--gold);box-shadow:0 8px 16px #0004;display:flex;flex-direction:column;justify-content:center;text-align:center;padding:10px;gap:10px;text-decoration:none;overflow-wrap:anywhere}
 
-        /* elite theme */
-        :root{--desk:#e8e3d8;--paper:#fcf8ee;--ui:#1f2d2a;--cover:#12342f;--gold:#d8bd7a;--line:#8a733f}
-        @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--desk:#0c1413;--paper:#211f1b;--ui:#e4d6b4;--line:#8f7a4a}}
-        :root[data-theme=dark]{--desk:#0c1413;--paper:#211f1b;--ui:#e4d6b4;--line:#8f7a4a}
-        body{background:radial-gradient(ellipse at 50% 30%,#fff2,transparent 70%),var(--desk);font-family:"EB Garamond","Noto Serif Tamil",serif;padding:14px 18px}
-        header{justify-content:center;position:relative;border-bottom:3px double var(--line);padding:4px 0 10px;min-height:58px}
-        h1{font:600 2rem "Cormorant Garamond",serif;letter-spacing:.04em;text-align:center;line-height:1.1}
-        h1::after{content:"கதைத்தளம்";display:block;font:400 .8rem "Noto Serif Tamil",serif;letter-spacing:0;opacity:.75}
-        #home{position:absolute;left:0}
-        button{border:1px solid var(--line);border-radius:999px;padding:6px 18px}
-        button:hover:enabled{background:var(--cover);color:var(--gold)}
-        button:disabled{opacity:.3;cursor:default}
-        :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
-        footer{justify-content:center;gap:24px}
-        #info{font-style:italic}
-        #shelf{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:34px 28px;padding:24px 10px}
-        #shelf a,.cover{background:linear-gradient(90deg,#0007,#fff1 7%,#0002 10%,transparent 14%),var(--cover);color:var(--gold);border:0;outline:1px solid var(--gold);outline-offset:-12px}
-        #shelf a{border-radius:2px 7px 7px 2px;box-shadow:3px 3px 0 #d9cfb6,5px 14px 24px #0006;padding:22px;transition:transform .25s}
-        #shelf a:hover{transform:translateY(-6px)}
-        #shelf a:nth-child(3n+2){--cover:#4a1b22}
-        #shelf a:nth-child(3n){--cover:#172542}
-        #shelf strong,.cover h2{font-family:"Cormorant Garamond","Noto Serif Tamil",serif;font-weight:600;line-height:1.3}
-        #shelf strong{font-size:1.3rem}
-        #shelf span,.cover p{font-style:italic;opacity:.85}
-        #shelf span::before,.cover p::before{content:"❦";display:block;font-style:normal;margin-bottom:6px}
-        .page{font-size:1.08rem;padding:34px 32px 44px}
-        .page h2{font:600 1.6rem "Cormorant Garamond","Noto Serif Tamil",serif;text-align:center}
-        .page.cover h2{font-size:2rem}
-        #book{box-shadow:0 2px 0 var(--line),0 24px 50px #0007}
-        #resume{background:var(--cover);border:1px solid var(--gold);border-radius:999px;padding:8px 22px}
-        #shelf a{position:relative;overflow:hidden}
-        .art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
-        #menu{position:absolute;left:0}#home{left:auto;right:0}
-        #drawer{position:fixed;top:0;bottom:0;left:0;width:min(300px,85vw);background:var(--paper);color:var(--ink);z-index:9;overflow:auto;padding:calc(16px + env(safe-area-inset-top,0px)) 16px 16px;box-shadow:4px 0 24px #0008}
-        #drawer input{width:5em;font:inherit;padding:4px}#drawer button{color:inherit}#drawer h3{margin:18px 0 8px}
-        #toc{list-style:none;padding:0}#toc button{width:100%;text-align:left;margin-bottom:6px;border-radius:6px}
+/* elite theme */
+:root{--desk:#e8e3d8;--paper:#fcf8ee;--ui:#1f2d2a;--cover:#12342f;--gold:#d8bd7a;--line:#8a733f}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--desk:#0c1413;--paper:#211f1b;--ui:#e4d6b4;--line:#8f7a4a}}
+:root[data-theme=dark]{--desk:#0c1413;--paper:#211f1b;--ui:#e4d6b4;--line:#8f7a4a}
+body{background:radial-gradient(ellipse at 50% 30%,#fff2,transparent 70%),var(--desk);font-family:"EB Garamond","Noto Serif Tamil",serif;padding:14px 18px}
+header{justify-content:center;position:relative;border-bottom:3px double var(--line);padding:4px 0 10px;min-height:58px}
+h1{font:600 2rem "Cormorant Garamond",serif;letter-spacing:.04em;text-align:center;line-height:1.1}
+h1::after{content:"கதைத்தளம்";display:block;font:400 .8rem "Noto Serif Tamil",serif;letter-spacing:0;opacity:.75}
+#home{position:absolute;left:0}
+button{border:1px solid var(--line);border-radius:999px;padding:6px 18px}
+button:hover:enabled{background:var(--cover);color:var(--gold)}
+button:disabled{opacity:.3;cursor:default}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+footer{justify-content:center;gap:24px}
+#info{font-style:italic}
+#shelf{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:34px 28px;padding:24px 10px}
+#shelf a,.cover{background:linear-gradient(90deg,#0007,#fff1 7%,#0002 10%,transparent 14%),var(--cover);color:var(--gold);border:0;outline:1px solid var(--gold);outline-offset:-12px}
+#shelf a{border-radius:2px 7px 7px 2px;box-shadow:3px 3px 0 #d9cfb6,5px 14px 24px #0006;padding:22px;transition:transform .25s}
+#shelf a:hover{transform:translateY(-6px)}
+#shelf a:nth-child(3n+2){--cover:#4a1b22}
+#shelf a:nth-child(3n){--cover:#172542}
+#shelf strong,.cover h2{font-family:"Cormorant Garamond","Noto Serif Tamil",serif;font-weight:600;line-height:1.3}
+#shelf strong{font-size:1.3rem}
+#shelf span,.cover p{font-style:italic;opacity:.85}
+#shelf span::before,.cover p::before{content:"❦";display:block;font-style:normal;margin-bottom:6px}
+.page{font-size:1.08rem;padding:34px 32px 44px}
+.page h2{font:600 1.6rem "Cormorant Garamond","Noto Serif Tamil",serif;text-align:center}
+.page.cover h2{font-size:2rem}
+#book{box-shadow:0 2px 0 var(--line),0 24px 50px #0007}
+#resume{background:var(--cover);border:1px solid var(--gold);border-radius:999px;padding:8px 22px}
+#shelf a{position:relative;overflow:hidden}
+.art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+#menu{position:absolute;left:0}#home{left:auto;right:0}
+#drawer{position:fixed;top:0;bottom:0;left:0;width:min(300px,85vw);background:var(--paper);color:var(--ink);z-index:9;overflow:auto;padding:calc(16px + env(safe-area-inset-top,0px)) 16px 16px;box-shadow:4px 0 24px #0008}
+#drawer input{width:5em;font:inherit;padding:4px}#drawer button{color:inherit}#drawer h3{margin:18px 0 8px}
+#toc{list-style:none;padding:0}#toc button{width:100%;text-align:left;margin-bottom:6px;border-radius:6px}
 
-        /* royal theme */
-        :root:root{color-scheme:dark;--desk:#0b1a1d;--paper:#fbf4e2;--ink:#2b2118;--ui:#f1dfae;--cover:#0f4a45;--gold:#e9c775;--line:#b8933f}
-        body{background:radial-gradient(circle at 50% -10%,#1f5a55,transparent 60%),radial-gradient(circle at 100% 100%,#4a1b2a,transparent 55%),repeating-linear-gradient(45deg,#ffffff05 0 2px,transparent 2px 9px),var(--desk)}
-        header{border:0;min-height:76px;padding-bottom:14px}
-        header::after{content:"";position:absolute;bottom:0;left:8%;right:8%;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
-        h1{font-size:2.5rem;background:linear-gradient(180deg,#fff3c4,#e9c775 45%,#a87c2c);-webkit-background-clip:text;background-clip:text;color:transparent}
-        h1::after{color:var(--ui);font-size:.85rem;margin-top:4px}
-        button{background:#0004;box-shadow:inset 0 0 0 1px #e9c77533,0 4px 12px #0005;transition:.2s}
-        button:hover:enabled{background:linear-gradient(#f4dc98,#c99f48);color:#23190a}
-        #lang{position:absolute;right:0}
-        #resume,#resume:visited{background:linear-gradient(#f4dc98,#c99f48);color:#23190a;font-weight:600;box-shadow:0 8px 24px #e9c77540}
-        #shelf{max-width:960px;padding-top:34px}
-        #shelf a{border-radius:3px 10px 10px 3px;box-shadow:inset -4px 0 0 #f3e6c4,0 18px 34px #000a;transition:transform .3s,box-shadow .3s}
-        #shelf a:hover,#shelf a:focus-visible{transform:translateY(-10px) rotate(-1deg);box-shadow:inset -4px 0 0 #f3e6c4,0 28px 46px #000c,0 0 24px #e9c77555}
-        .page{background-image:radial-gradient(ellipse at center,transparent 60%,#a8864033)}
-        .page.cover{background:linear-gradient(90deg,#0007,#fff1 7%,#0002 10%,transparent 14%),radial-gradient(circle at 50% 35%,#ffffff22,transparent 65%),var(--cover)}
-        .page h2::after{content:"— ✦ —";display:block;font-size:.8rem;color:var(--line);margin-top:4px}
-        #book{box-shadow:0 0 0 6px #3a2313,0 0 0 7px var(--line),0 30px 60px #000c}
-        #drawer{color:var(--ink)}#drawer button{background:transparent;box-shadow:none}
-        #theme{position:absolute;left:0}
-        #shelf h2{grid-column:1/-1;text-align:center;font:600 1.7rem "Cormorant Garamond","Noto Serif Tamil",serif;padding-bottom:8px;border-bottom:1px solid var(--line)}
-        :root:root[data-theme=light]{color-scheme:light;--desk:#fdfbf6;--ui:#12342f;--line:#a8843a}
-        :root[data-theme=light] body{background:radial-gradient(circle at 50% -10%,#f3e6c4,transparent 60%),var(--desk)}
-        :root[data-theme=light] h1{background-image:linear-gradient(180deg,#8a6420,#5c3f0e)}
-        :root[data-theme=light] button{background:#fff;box-shadow:0 3px 10px #0002}
-        :root[data-theme=light] button:hover:enabled{background:#f1d993}
-        :root[data-theme=light] #drawer button{background:transparent;box-shadow:none}
-        @media(max-width:500px){h1{font-size:1.8rem}#book{box-shadow:0 14px 30px #000c}}
-        #book{max-height:none}
-        .page{font-size:clamp(1.2rem,2.5vh,1.5rem)}
-        body.reading{padding:8px 10px;gap:8px}
-        body.reading header{min-height:44px;padding-bottom:6px}
-        body.reading h1{font-size:1.5rem}
-        body.reading h1::after{display:none}
-        body.full h1{visibility:hidden}
-        footer{gap:14px}
-        #resume{display:flex;gap:14px;align-items:center;text-align:left;width:min(360px,100%);border-radius:10px;padding:10px 14px}
-        #resume span:not(.thumb){display:flex;flex-direction:column;min-width:0}
-        #resume .thumb{position:relative;flex:none;width:46px;height:68px;overflow:hidden;background:var(--cover);color:var(--gold);display:grid;place-items:center;border-radius:2px 5px 5px 2px}
-        #shelf{grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:24px 20px;padding:14px 10px}
-        #shelf a{padding:16px}
-        #shelf strong{font-size:1.1rem}
-        #pager{display:flex;justify-content:center;align-items:center;gap:16px}
-        #note{font-size:.8rem;text-align:center;opacity:.8;border-top:1px solid var(--line);padding-top:8px}
-    </style>
+/* royal theme */
+:root:root{color-scheme:dark;--desk:#0b1a1d;--paper:#fbf4e2;--ink:#2b2118;--ui:#f1dfae;--cover:#0f4a45;--gold:#e9c775;--line:#b8933f}
+body{background:radial-gradient(circle at 50% -10%,#1f5a55,transparent 60%),radial-gradient(circle at 100% 100%,#4a1b2a,transparent 55%),repeating-linear-gradient(45deg,#ffffff05 0 2px,transparent 2px 9px),var(--desk)}
+header{border:0;min-height:76px;padding-bottom:14px}
+header::after{content:"";position:absolute;bottom:0;left:8%;right:8%;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+h1{font-size:2.5rem;background:linear-gradient(180deg,#fff3c4,#e9c775 45%,#a87c2c);-webkit-background-clip:text;background-clip:text;color:transparent}
+h1::after{color:var(--ui);font-size:.85rem;margin-top:4px}
+button{background:#0004;box-shadow:inset 0 0 0 1px #e9c77533,0 4px 12px #0005;transition:.2s}
+button:hover:enabled{background:linear-gradient(#f4dc98,#c99f48);color:#23190a}
+#lang{position:absolute;right:0}
+#resume,#resume:visited{background:linear-gradient(#f4dc98,#c99f48);color:#23190a;font-weight:600;box-shadow:0 8px 24px #e9c77540}
+#shelf{max-width:960px;padding-top:34px}
+#shelf a{border-radius:3px 10px 10px 3px;box-shadow:inset -4px 0 0 #f3e6c4,0 18px 34px #000a;transition:transform .3s,box-shadow .3s}
+#shelf a:hover,#shelf a:focus-visible{transform:translateY(-10px) rotate(-1deg);box-shadow:inset -4px 0 0 #f3e6c4,0 28px 46px #000c,0 0 24px #e9c77555}
+.page{background-image:radial-gradient(ellipse at center,transparent 60%,#a8864033)}
+.page.cover{background:linear-gradient(90deg,#0007,#fff1 7%,#0002 10%,transparent 14%),radial-gradient(circle at 50% 35%,#ffffff22,transparent 65%),var(--cover)}
+.page h2::after{content:"— ✦ —";display:block;font-size:.8rem;color:var(--line);margin-top:4px}
+#book{box-shadow:0 0 0 6px #3a2313,0 0 0 7px var(--line),0 30px 60px #000c}
+#drawer{color:var(--ink)}#drawer button{background:transparent;box-shadow:none}
+#theme{position:absolute;left:0}
+#shelf h2{grid-column:1/-1;text-align:center;font:600 1.7rem "Cormorant Garamond","Noto Serif Tamil",serif;padding-bottom:8px;border-bottom:1px solid var(--line)}
+:root:root[data-theme=light]{color-scheme:light;--desk:#fdfbf6;--ui:#12342f;--line:#a8843a}
+:root[data-theme=light] body{background:radial-gradient(circle at 50% -10%,#f3e6c4,transparent 60%),var(--desk)}
+:root[data-theme=light] h1{background-image:linear-gradient(180deg,#8a6420,#5c3f0e)}
+:root[data-theme=light] button{background:#fff;box-shadow:0 3px 10px #0002}
+:root[data-theme=light] button:hover:enabled{background:#f1d993}
+:root[data-theme=light] #drawer button{background:transparent;box-shadow:none}
+@media(max-width:500px){h1{font-size:1.8rem}#book{box-shadow:0 14px 30px #000c}}
+#book{max-height:none}
+.page{font-size:clamp(1.2rem,2.5vh,1.5rem)}
+body.reading{padding:8px 10px;gap:8px}
+body.reading header{min-height:44px;padding-bottom:6px}
+body.reading h1{font-size:1.5rem}
+body.reading h1::after{display:none}
+body.full h1{visibility:hidden}
+footer{gap:14px}
+#resume{display:flex;gap:14px;align-items:center;text-align:left;width:min(360px,100%);border-radius:10px;padding:10px 14px}
+#resume span:not(.thumb){display:flex;flex-direction:column;min-width:0}
+#resume .thumb{position:relative;flex:none;width:46px;height:68px;overflow:hidden;background:var(--cover);color:var(--gold);display:grid;place-items:center;border-radius:2px 5px 5px 2px}
+#shelf{grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:24px 20px;padding:14px 10px}
+#shelf a{padding:16px}
+#shelf strong{font-size:1.1rem}
+#pager{display:flex;justify-content:center;align-items:center;gap:16px}
+#note{font-size:.8rem;text-align:center;opacity:.8;border-top:1px solid var(--line);padding-top:8px}
+</style>
 </head>
 <body>
-<header>
-    <button id="menu" aria-label="Chapters" hidden>☰</button>
-    <h1>KadhaiThalam</h1>
-    <button id="theme" aria-label="Dark or white theme"></button>
-    <button id="lang">தமிழ்</button>
-    <button id="home">Home</button>
-    <aside id="drawer" hidden>
-        <form id="jump"><label>Go to page <input id="num" type="number" min="1" required></label>
-            <button>Go</button>
-        </form>
-        <h3>Chapters</h3>
-        <ul id="toc"></ul>
-    </aside>
-</header>
+<header><button id="menu" aria-label="Chapters" hidden>☰</button><h1>KadhaiThalam</h1><button id="theme" aria-label="Dark or white theme"></button><button id="lang">தமிழ்</button><button id="home">Home</button>
+<aside id="drawer" hidden><form id="jump"><label>Go to page <input id="num" type="number" min="1" required></label> <button>Go</button></form><h3>Chapters</h3><ul id="toc"></ul></aside></header>
 <a id="resume" hidden></a>
 <nav id="shelf" aria-label="All stories"></nav>
 <div id="pager"></div>
 <p id="note"></p>
-<main>
-    <div id="book" tabindex="0" aria-label="Book. Use arrow keys to turn pages."></div>
-</main>
-<footer>
-    <button id="prev">Previous</button>
-    <span id="info" aria-live="polite"></span>
-    <button id="next">Next</button>
-    <button id="full" title="F / Esc"></button>
-</footer>
+<main><div id="book" tabindex="0" aria-label="Book. Use arrow keys to turn pages."></div></main>
+<footer><button id="prev">Previous</button><span id="info" aria-live="polite"></span><button id="next">Next</button><button id="full" title="F / Esc"></button></footer>
 <script src="books/index.js"></script>
 <script>
-    const FLIP=700; // page turn time in milliseconds
-    const $=id=>document.getElementById(id),book=$('book');
-    let story=null,chapters=[],pages=[],at=0,spread=false,W=0,busy=false;
-    const store={raw(k){try{return localStorage.getItem(k)}catch(e){return null}},get(k){try{return +localStorage.getItem(k)||0}catch(e){return 0}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
-    const TEXT={en:{note:'Your reading place is saved only in this browser. Clearing site data, using private mode or changing device will lose it.',reading:'Currently reading',shelf:'Your Bookshelf',home:'Home',prev:'Previous',next:'Next',goto:'Go to page ',go:'Go',chapters:'Chapters',resume:'Continue reading: ',page:'Page',start:'Start',other:'தமிழ்'},
-    ta:{note:'நீங்கள் படித்த இடம் இந்த உலாவியில் மட்டுமே சேமிக்கப்படும். தளத் தரவை அழித்தாலோ, தனிப்பட்ட உலாவலைப் (private mode) பயன்படுத்தினாலோ, வேறு சாதனத்திற்கு மாறினாலோ அது இருக்காது.',reading:'தற்போது வாசிப்பது',shelf:'உங்கள் புத்தக அலமாரி',home:'முகப்பு',prev:'முந்தைய',next:'அடுத்து',goto:'பக்கத்திற்குச் செல் ',go:'செல்',chapters:'அத்தியாயங்கள்',resume:'தொடர்ந்து படிக்க: ',page:'பக்கம்',start:'தொடக்கம்',other:'English'}};
-    let lang=store.raw('kt-lang')==='ta'?'ta':'en';
-    const T=k=>TEXT[lang][k];
-    function speak(){
-      document.documentElement.lang=lang;
-      for(const k of ['home','prev','next'])$(k).textContent=T(k);
-      $('jump').querySelector('label').firstChild.textContent=T('goto');
-      $('jump').querySelector('button').textContent=T('go');
-      $('drawer').querySelector('h3').textContent=T('chapters');
-      $('lang').textContent=T('other');
-      $('title').textContent=T('shelf');
-      $('note').textContent=T('note');
-      fullLabel();
+const FLIP=700; // page turn time in milliseconds
+const $=id=>document.getElementById(id),book=$('book');
+let story=null,chapters=[],pages=[],at=0,spread=false,W=0,busy=false;
+const store={raw(k){try{return localStorage.getItem(k)}catch(e){return null}},get(k){try{return +localStorage.getItem(k)||0}catch(e){return 0}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const TEXT={en:{note:'Your reading place is saved only in this browser. Clearing site data, using private mode or changing device will lose it.',reading:'Currently reading',shelf:'Your Bookshelf',home:'Home',prev:'Previous',next:'Next',goto:'Go to page ',go:'Go',chapters:'Chapters',resume:'Continue reading: ',page:'Page',start:'Start',other:'தமிழ்'},
+ta:{note:'நீங்கள் படித்த இடம் இந்த உலாவியில் மட்டுமே சேமிக்கப்படும். தளத் தரவை அழித்தாலோ, தனிப்பட்ட உலாவலைப் (private mode) பயன்படுத்தினாலோ, வேறு சாதனத்திற்கு மாறினாலோ அது இருக்காது.',reading:'தற்போது வாசிப்பது',shelf:'உங்கள் புத்தக அலமாரி',home:'முகப்பு',prev:'முந்தைய',next:'அடுத்து',goto:'பக்கத்திற்குச் செல் ',go:'செல்',chapters:'அத்தியாயங்கள்',resume:'தொடர்ந்து படிக்க: ',page:'பக்கம்',start:'தொடக்கம்',other:'English'}};
+let lang=store.raw('kt-lang')==='ta'?'ta':'en';
+const T=k=>TEXT[lang][k];
+function speak(){
+  document.documentElement.lang=lang;
+  for(const k of ['home','prev','next'])$(k).textContent=T(k);
+  $('jump').querySelector('label').firstChild.textContent=T('goto');
+  $('jump').querySelector('button').textContent=T('go');
+  $('drawer').querySelector('h3').textContent=T('chapters');
+  $('lang').textContent=T('other');
+  $('title').textContent=T('shelf');
+  $('note').textContent=T('note');
+  fullLabel();
+}
+function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+function art(src,alt,lazy){const m=el('img','art');if(lazy)m.loading='lazy';m.src=src;m.alt=alt;m.onerror=()=>m.remove();return m}
+function page(i,side){
+  const d=el('div','page '+side),p=pages[i];
+  d.style.width=W+'px';d.style.left=side==='r'&&spread?W+'px':'0';
+  if(!p)return d;
+  if(p.cover){d.classList.add('cover');d.append(el('h2','',p.title),el('p','',p.sub));if(p.image)d.append(art(p.image,p.title))}
+  else{if(p.head)d.append(el('h2','',p.head));p.paras.forEach(t=>d.append(el('p','',t)));d.append(el('small','',i))}
+  return d;
+}
+// A line that is only a chapter heading, such as "Chapter 2", "Part II: Night" or "பகுதி 3"
+const HEAD=/^(?:(?:chapter|part|பகுதி|அத்தியாயம்)(?:\s*[-–—:.]?\s*(?:\d+|[ivxl]+|one|two|three|four|five|six|seven|eight|nine|ten)(?![\p{L}\p{M}])(?:\s*[-–—:.)]\s*.{0,60})?)?|(?:\d+\s*[.)-]?|முதல்|இரண்டாம்|மூன்றாம்|நான்காம்|ஐந்தாம்)\s*(?:பகுதி|அத்தியாயம்))$/iu;
+function marked(text){
+  return text.split('\n').map(line=>{
+    const t=line.trim().replace(/^\*+|\*+$/g,'').trim();
+    return t.startsWith('## ')||HEAD.test(t)?'\n## '+t.replace(/^##\s*/,'')+'\n':line;
+  }).join('\n');
+}
+function paginate(){
+  const s=window.BOOK,probe=page(-1,'r');
+  probe.style.visibility='hidden';book.append(probe);
+  const limit=probe.clientHeight-40;
+  const fits=()=>{const c=probe.lastElementChild;return c.offsetTop+c.offsetHeight<=limit};
+  pages=[{cover:1,title:s.title,sub:s.author,image:s.cover}];
+  chapters=[];let cur={head:s.title,paras:[]};probe.append(el('h2','',s.title));
+  const turn=()=>{pages.push(cur);cur={paras:[]};probe.textContent=''};
+  for(const para of marked(s.text).split(/\n\s*\n/)){
+    let words=para.trim().split(/\s+/);
+    if(words[0]==='##'){
+      const name=words.slice(1).join(' ');
+      if(cur.paras.length)turn();
+      cur.head=name;probe.textContent='';probe.append(el('h2','',name));
+      chapters.push({name,page:pages.length});continue;
     }
-    function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
-    function art(src,alt,lazy){const m=el('img','art');if(lazy)m.loading='lazy';m.src=src;m.alt=alt;m.onerror=()=>m.remove();return m}
-    function page(i,side){
-      const d=el('div','page '+side),p=pages[i];
-      d.style.width=W+'px';d.style.left=side==='r'&&spread?W+'px':'0';
-      if(!p)return d;
-      if(p.cover){d.classList.add('cover');d.append(el('h2','',p.title),el('p','',p.sub));if(p.image)d.append(art(p.image,p.title))}
-      else{if(p.head)d.append(el('h2','',p.head));p.paras.forEach(t=>d.append(el('p','',t)));d.append(el('small','',i))}
-      return d;
+    let i=0;
+    while(i<words.length){
+      const p=el('p');probe.append(p);
+      const tryN=n=>{p.textContent=words.slice(i,i+n).join(' ');return fits()};
+      // find how many words fit by doubling, then halving (few measurements)
+      const left=words.length-i;
+      let lo=0,hi=1;
+      while(hi<left&&tryN(hi)){lo=hi;hi*=2}
+      if(hi>=left){hi=left;if(tryN(left)){cur.paras.push(p.textContent);break}}
+      while(hi-lo>1){const mid=(lo+hi)>>1;if(tryN(mid))lo=mid;else hi=mid}
+      let n=lo;
+      if(!n&&!cur.paras.length&&!cur.head)n=1;
+      if(n){cur.paras.push(words.slice(i,i+n).join(' '));i+=n}
+      turn();
     }
-    // A line that is only a chapter heading, such as "Chapter 2", "Part II: Night" or "பகுதி 3"
-    const HEAD=/^(?:(?:chapter|part|பகுதி|அத்தியாயம்)(?:\s*[-–—:.]?\s*(?:\d+|[ivxl]+|one|two|three|four|five|six|seven|eight|nine|ten)(?![\p{L}\p{M}])(?:\s*[-–—:.)]\s*.{0,60})?)?|(?:\d+\s*[.)-]?|முதல்|இரண்டாம்|மூன்றாம்|நான்காம்|ஐந்தாம்)\s*(?:பகுதி|அத்தியாயம்))$/iu;
-    function marked(text){
-      return text.split('\n').map(line=>{
-        const t=line.trim().replace(/^\*+|\*+$/g,'').trim();
-        return t.startsWith('## ')||HEAD.test(t)?'\n## '+t.replace(/^##\s*/,'')+'\n':line;
-      }).join('\n');
-    }
-    function paginate(){
-      const s=window.BOOK,probe=page(-1,'r');
-      probe.style.visibility='hidden';book.append(probe);
-      const limit=probe.clientHeight-40;
-      const fits=()=>{const c=probe.lastElementChild;return c.offsetTop+c.offsetHeight<=limit};
-      pages=[{cover:1,title:s.title,sub:s.author,image:s.cover}];
-      chapters=[];let cur={head:s.title,paras:[]};probe.append(el('h2','',s.title));
-      const turn=()=>{pages.push(cur);cur={paras:[]};probe.textContent=''};
-      for(const para of marked(s.text).split(/\n\s*\n/)){
-        let words=para.trim().split(/\s+/);
-        if(words[0]==='##'){
-          const name=words.slice(1).join(' ');
-          if(cur.paras.length)turn();
-          cur.head=name;probe.textContent='';probe.append(el('h2','',name));
-          chapters.push({name,page:pages.length});continue;
-        }
-        let i=0;
-        while(i<words.length){
-          const p=el('p');probe.append(p);
-          const tryN=n=>{p.textContent=words.slice(i,i+n).join(' ');return fits()};
-          // find how many words fit by doubling, then halving (few measurements)
-          const left=words.length-i;
-          let lo=0,hi=1;
-          while(hi<left&&tryN(hi)){lo=hi;hi*=2}
-          if(hi>=left){hi=left;if(tryN(left)){cur.paras.push(p.textContent);break}}
-          while(hi-lo>1){const mid=(lo+hi)>>1;if(tryN(mid))lo=mid;else hi=mid}
-          let n=lo;
-          if(!n&&!cur.paras.length&&!cur.head)n=1;
-          if(n){cur.paras.push(words.slice(i,i+n).join(' '));i+=n}
-          turn();
-        }
-      }
-      if(cur.paras.length||cur.head&&chapters.length)pages.push(cur);
-      pages.push({cover:1,title:lang==='ta'?'முற்றும்':'The End',sub:''});
-      probe.remove();
-    }
-    function show(){
-      book.textContent='';
-      book.append(page(at,spread?'l':'r'));
-      if(spread)book.append(page(at+1,'r'));
-      const last=spread?Math.min(at+2,pages.length):at+1;
-      $('info').textContent=`${T('page')} ${last} / ${pages.length}`;
-      $('prev').disabled=at===0;$('next').disabled=last>=pages.length;
-      store.set('kt-pos-'+story,at/pages.length);
-      store.set('kt-last',story);
-    }
-    function go(dir){
-      const step=spread?2:1,to=at+dir*step;
-      if(busy||to<0||to>=pages.length)return;
-      if(matchMedia('(prefers-reduced-motion: reduce)').matches){at=to;show();return}
-      busy=true;
-      const from=at,fwd=dir>0;at=to;show();
-      const leaf=el('div','leaf');leaf.style.width=W+'px';
-      let a=0,b;
-      if(spread){
-        book.children[fwd?0:1].replaceWith(page(fwd?from:from+1,fwd?'l':'r'));
-        leaf.style.left=fwd?W+'px':'0';
-        leaf.style.transformOrigin=fwd?'left':'right';
-        const front=page(fwd?from+1:from,fwd?'r':'l'),back=page(fwd?to:to+1,fwd?'l':'r');
-        front.style.left=back.style.left='0';back.classList.add('back');
-        leaf.append(front,back);b=fwd?-180:180;
-      }else{
-        leaf.style.left='0';leaf.style.transformOrigin='left';
-        if(!fwd)book.firstChild.replaceWith(page(from,'r'));
-        leaf.append(page(fwd?from:to,'r'));
-        a=fwd?0:-110;b=fwd?-110:0;
-      }
-      book.append(leaf);
-      const anim=leaf.animate([{transform:`rotateY(${a}deg)`},{transform:`rotateY(${b}deg)`}],{duration:FLIP,easing:'ease-in-out',fill:'forwards'});
-      anim.onfinish=()=>{busy=false;show()};
-    }
-    function layout(){
-      const keep=pages.length?at/pages.length:null,box=book.parentElement;
-      spread=box.clientWidth>=700;
-      W=Math.floor(Math.min(spread?box.clientWidth/2:box.clientWidth,box.clientHeight*.8,720));
-      book.style.width=(spread?W*2:W)+'px';
-      book.textContent='';busy=false;
-      paginate();
-      at=Math.round((keep===null?store.get('kt-pos-'+story):keep)*pages.length);
-      at=Math.max(0,Math.min(at,pages.length-1));
-      if(spread)at-=at%2;
-      show();
-    }
-    // Bookshelf: alphabetical, a limited number of books per page
-    const SORTED=[...BOOKS].sort((a,b)=>a.title.localeCompare(b.title,['en','ta'],{numeric:true,sensitivity:'base'}));
-    let shelfPage=0;
-    const heading=el('h2');heading.id='title';$('shelf').append(heading);
-    function renderShelf(){
-      const per=innerWidth<600?6:12,total=Math.max(1,Math.ceil(SORTED.length/per));
-      shelfPage=Math.max(0,Math.min(shelfPage,total-1));
-      $('shelf').replaceChildren(heading,...SORTED.slice(shelfPage*per,(shelfPage+1)*per).map(k=>{
-        const a=el('a');a.href='#book-'+encodeURIComponent(k.id);
-        a.append(el('strong','',k.title),el('span','',k.author));
-        if(k.cover)a.append(art(k.cover,k.title,true));
-        return a;
-      }));
-      const turn=(label,dir)=>{const btn=el('button','',label);btn.disabled=dir<0?!shelfPage:shelfPage===total-1;btn.onclick=()=>{shelfPage+=dir;renderShelf();$('shelf').scrollTop=0};return btn};
-      $('pager').replaceChildren(...(total>1?[turn(T('prev'),-1),el('span','',(shelfPage+1)+' / '+total),turn(T('next'),1)]:[]));
-    }
-    function paint(t){document.documentElement.dataset.theme=t;$('theme').textContent=t==='light'?'☾':'☀'}
-    paint(store.raw('kt-theme')==='light'?'light':'dark');
-    $('theme').onclick=()=>{const t=document.documentElement.dataset.theme==='light'?'dark':'light';paint(t);store.set('kt-theme',t)};
-    const main=document.querySelector('main'),foot=document.querySelector('footer');
-    function route(){
-      let id='';try{id=decodeURIComponent((location.hash.match(/^#book-(.+)$/)||[])[1]||'')}catch(e){}
-      const open=BOOKS.some(k=>k.id===id);
-      $('shelf').hidden=$('pager').hidden=$('note').hidden=open;
-      if(!open)renderShelf();main.hidden=foot.hidden=$('home').hidden=$('menu').hidden=!open;$('drawer').hidden=true;$('lang').hidden=$('theme').hidden=open;
-      document.body.classList.toggle('reading',open);
-      if(!open)setFull(false);
-      const last=BOOKS.find(k=>k.id===store.raw('kt-last')),link=$('resume');
-      link.hidden=open||!last||!store.get('kt-pos-'+last.id);
-      if(!link.hidden){
-        link.href='#book-'+encodeURIComponent(last.id);
-        const thumb=el('span','thumb','❦'),info=el('span');
-        if(last.cover)thumb.append(art(last.cover,''));
-        info.append(el('small','',T('reading')),el('strong','',last.title),el('small','',Math.round(store.get('kt-pos-'+last.id)*100)+'%'));
-        link.replaceChildren(thumb,info);
-      }
-      if(!open)return;
-      book.textContent='';pages=[];window.BOOK=null;
-      const js=document.createElement('script');js.src='books/'+encodeURIComponent(id)+'.js';
-      js.onload=()=>{js.remove();if(window.BOOK&&window.BOOK.id===id&&!main.hidden){story=id;pages=[];layout()}};
-      js.onerror=()=>{book.textContent='This book could not be loaded.'};
-      document.body.append(js);
-    }
-    function jumpTo(n){
-      if(!pages.length||busy)return;
-      at=Math.max(0,Math.min(Math.floor(n),pages.length-1));
-      if(spread)at-=at%2;
-      $('drawer').hidden=true;show();
-    }
-    $('menu').onclick=()=>{
-      $('drawer').hidden=!$('drawer').hidden;$('num').max=pages.length-2;
-      $('toc').textContent='';
-      (chapters.length?chapters:[{name:T('start'),page:1}]).forEach(c=>{const li=el('li'),btn=el('button','',c.name+' · '+T('page')+' '+c.page);btn.onclick=()=>jumpTo(c.page);li.append(btn);$('toc').append(li)});
-    };
-    $('jump').onsubmit=e=>{e.preventDefault();jumpTo(+$('num').value)};
-    main.addEventListener('pointerdown',()=>$('drawer').hidden=true);
-    $('lang').onclick=()=>{lang=lang==='en'?'ta':'en';store.set('kt-lang',lang);speak();route()};
-    speak();
-    // Full screen: button or F key to enter, Esc or F to leave
-    function fullLabel(){$('full').textContent=document.body.classList.contains('full')?(lang==='ta'?'✕ வெளியேறு':'✕ Exit'):(lang==='ta'?'⛶ முழுத்திரை':'⛶ Full screen')}
-    function setFull(on){
-      if(on===document.body.classList.contains('full'))return;
-      document.body.classList.toggle('full',on);fullLabel();
-      const d=document,root=d.documentElement;
-      if(on&&root.requestFullscreen)root.requestFullscreen().catch(()=>{});
-      if(!on&&d.fullscreenElement)d.exitFullscreen().catch(()=>{});
-      setTimeout(()=>{if(!main.hidden&&pages.length)layout()},250);
-    }
-    $('full').onclick=()=>setFull(!document.body.classList.contains('full'));
-    document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)setFull(false)});
-    addEventListener('keydown',e=>{
-      if(main.hidden||e.target.id==='num'||e.ctrlKey||e.metaKey||e.altKey)return;
-      if(e.key.toLowerCase()==='f')setFull(!document.body.classList.contains('full'));
-      if(e.key==='Escape')setFull(false);
-    });
-    $('home').onclick=()=>{location.hash='home'};
-    addEventListener('hashchange',route);
-    $('next').onclick=()=>go(1);$('prev').onclick=()=>go(-1);
-    addEventListener('keydown',e=>{if(main.hidden||e.target.id==='num')return;if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)});
-    let x=null;
-    book.onpointerdown=e=>x=e.clientX;
-    book.onpointercancel=()=>x=null;
-    book.onpointerup=e=>{
-      if(x===null)return;
-      const dx=e.clientX-x,r=book.getBoundingClientRect();x=null;
-      if(Math.abs(dx)>40)go(dx<0?1:-1);
-      else go(e.clientX-r.left<r.width*(spread?.5:.3)?-1:1);
-    };
-    ['copy','cut','contextmenu','dragstart','selectstart'].forEach(t=>document.addEventListener(t,e=>e.preventDefault()));
-    addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&['a','c','p','s','u'].includes(e.key.toLowerCase()))e.preventDefault()});
-    let timer;addEventListener('resize',()=>{clearTimeout(timer);timer=setTimeout(()=>{if(!main.hidden)layout()},200)});
-    const fonts=Promise.all(['400 16px "EB Garamond"','600 16px "Cormorant Garamond"','400 16px "Noto Serif Tamil"'].map(f=>document.fonts.load(f,'aஅ'))).catch(()=>{});
-    Promise.race([fonts,new Promise(r=>setTimeout(r,1500))]).then(route);
+  }
+  if(cur.paras.length||cur.head&&chapters.length)pages.push(cur);
+  pages.push({cover:1,title:lang==='ta'?'முற்றும்':'The End',sub:''});
+  probe.remove();
+}
+function show(){
+  book.textContent='';
+  book.append(page(at,spread?'l':'r'));
+  if(spread)book.append(page(at+1,'r'));
+  const last=spread?Math.min(at+2,pages.length):at+1;
+  $('info').textContent=`${T('page')} ${last} / ${pages.length}`;
+  $('prev').disabled=at===0;$('next').disabled=last>=pages.length;
+  // once the last page is reached, the book is finished: forget the place
+  store.set('kt-pos-'+story,last>=pages.length?0:at/pages.length);
+  store.set('kt-last',story);
+}
+function go(dir){
+  const step=spread?2:1,to=at+dir*step;
+  if(busy||to<0||to>=pages.length)return;
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){at=to;show();return}
+  busy=true;
+  const from=at,fwd=dir>0;at=to;show();
+  const leaf=el('div','leaf');leaf.style.width=W+'px';
+  let a=0,b;
+  if(spread){
+    book.children[fwd?0:1].replaceWith(page(fwd?from:from+1,fwd?'l':'r'));
+    leaf.style.left=fwd?W+'px':'0';
+    leaf.style.transformOrigin=fwd?'left':'right';
+    const front=page(fwd?from+1:from,fwd?'r':'l'),back=page(fwd?to:to+1,fwd?'l':'r');
+    front.style.left=back.style.left='0';back.classList.add('back');
+    leaf.append(front,back);b=fwd?-180:180;
+  }else{
+    leaf.style.left='0';leaf.style.transformOrigin='left';
+    if(!fwd)book.firstChild.replaceWith(page(from,'r'));
+    leaf.append(page(fwd?from:to,'r'));
+    a=fwd?0:-110;b=fwd?-110:0;
+  }
+  book.append(leaf);
+  const anim=leaf.animate([{transform:`rotateY(${a}deg)`},{transform:`rotateY(${b}deg)`}],{duration:FLIP,easing:'ease-in-out',fill:'forwards'});
+  anim.onfinish=()=>{busy=false;show()};
+}
+function layout(){
+  const keep=pages.length?at/pages.length:null,box=book.parentElement;
+  spread=box.clientWidth>=700;
+  W=Math.floor(Math.min(spread?box.clientWidth/2:box.clientWidth,box.clientHeight*.8,720));
+  book.style.width=(spread?W*2:W)+'px';
+  book.textContent='';busy=false;
+  paginate();
+  at=Math.round((keep===null?store.get('kt-pos-'+story):keep)*pages.length);
+  at=Math.max(0,Math.min(at,pages.length-1));
+  if(spread)at-=at%2;
+  show();
+}
+// Bookshelf: alphabetical, a limited number of books per page
+const SORTED=[...BOOKS].sort((a,b)=>a.title.localeCompare(b.title,['en','ta'],{numeric:true,sensitivity:'base'}));
+let shelfPage=0;
+const heading=el('h2');heading.id='title';$('shelf').append(heading);
+function renderShelf(){
+  const per=innerWidth<600?6:12,total=Math.max(1,Math.ceil(SORTED.length/per));
+  shelfPage=Math.max(0,Math.min(shelfPage,total-1));
+  $('shelf').replaceChildren(heading,...SORTED.slice(shelfPage*per,(shelfPage+1)*per).map(k=>{
+    const a=el('a');a.href='#book-'+encodeURIComponent(k.id);
+    a.append(el('strong','',k.title),el('span','',k.author));
+    if(k.cover)a.append(art(k.cover,k.title,true));
+    return a;
+  }));
+  const turn=(label,dir)=>{const btn=el('button','',label);btn.disabled=dir<0?!shelfPage:shelfPage===total-1;btn.onclick=()=>{shelfPage+=dir;renderShelf();$('shelf').scrollTop=0};return btn};
+  $('pager').replaceChildren(...(total>1?[turn(T('prev'),-1),el('span','',(shelfPage+1)+' / '+total),turn(T('next'),1)]:[]));
+}
+function paint(t){document.documentElement.dataset.theme=t;$('theme').textContent=t==='light'?'☾':'☀'}
+paint(store.raw('kt-theme')==='light'?'light':'dark');
+$('theme').onclick=()=>{const t=document.documentElement.dataset.theme==='light'?'dark':'light';paint(t);store.set('kt-theme',t)};
+const main=document.querySelector('main'),foot=document.querySelector('footer');
+function route(){
+  let id='';try{id=decodeURIComponent((location.hash.match(/^#book-(.+)$/)||[])[1]||'')}catch(e){}
+  const open=BOOKS.some(k=>k.id===id);
+  $('shelf').hidden=$('pager').hidden=$('note').hidden=open;
+  if(!open)renderShelf();main.hidden=foot.hidden=$('home').hidden=$('menu').hidden=!open;$('drawer').hidden=true;$('lang').hidden=$('theme').hidden=open;
+  document.body.classList.toggle('reading',open);
+  if(!open)setFull(false);
+  const last=BOOKS.find(k=>k.id===store.raw('kt-last')),link=$('resume');
+  link.hidden=open||!last||!store.get('kt-pos-'+last.id);
+  if(!link.hidden){
+    link.href='#book-'+encodeURIComponent(last.id);
+    const thumb=el('span','thumb','❦'),info=el('span');
+    if(last.cover)thumb.append(art(last.cover,''));
+    info.append(el('small','',T('reading')),el('strong','',last.title),el('small','',Math.round(store.get('kt-pos-'+last.id)*100)+'%'));
+    link.replaceChildren(thumb,info);
+  }
+  if(!open)return;
+  book.textContent='';pages=[];window.BOOK=null;
+  const js=document.createElement('script');js.src='books/'+encodeURIComponent(id)+'.js';
+  js.onload=()=>{js.remove();if(window.BOOK&&window.BOOK.id===id&&!main.hidden){story=id;pages=[];layout()}};
+  js.onerror=()=>{book.textContent='This book could not be loaded.'};
+  document.body.append(js);
+}
+function jumpTo(n){
+  if(!pages.length||busy)return;
+  at=Math.max(0,Math.min(Math.floor(n),pages.length-1));
+  if(spread)at-=at%2;
+  $('drawer').hidden=true;show();
+}
+$('menu').onclick=()=>{
+  $('drawer').hidden=!$('drawer').hidden;$('num').max=pages.length-2;
+  $('toc').textContent='';
+  (chapters.length?chapters:[{name:T('start'),page:1}]).forEach(c=>{const li=el('li'),btn=el('button','',c.name+' · '+T('page')+' '+c.page);btn.onclick=()=>jumpTo(c.page);li.append(btn);$('toc').append(li)});
+};
+$('jump').onsubmit=e=>{e.preventDefault();jumpTo(+$('num').value)};
+main.addEventListener('pointerdown',()=>$('drawer').hidden=true);
+$('lang').onclick=()=>{lang=lang==='en'?'ta':'en';store.set('kt-lang',lang);speak();route()};
+speak();
+// Full screen: button or F key to enter, Esc or F to leave
+function fullLabel(){$('full').textContent=document.body.classList.contains('full')?(lang==='ta'?'✕ வெளியேறு':'✕ Exit'):(lang==='ta'?'⛶ முழுத்திரை':'⛶ Full screen')}
+function setFull(on){
+  if(on===document.body.classList.contains('full'))return;
+  document.body.classList.toggle('full',on);fullLabel();
+  const d=document,root=d.documentElement;
+  if(on&&root.requestFullscreen)root.requestFullscreen().catch(()=>{});
+  if(!on&&d.fullscreenElement)d.exitFullscreen().catch(()=>{});
+  setTimeout(()=>{if(!main.hidden&&pages.length)layout()},250);
+}
+$('full').onclick=()=>setFull(!document.body.classList.contains('full'));
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)setFull(false)});
+addEventListener('keydown',e=>{
+  if(main.hidden||e.target.id==='num'||e.ctrlKey||e.metaKey||e.altKey)return;
+  if(e.key.toLowerCase()==='f')setFull(!document.body.classList.contains('full'));
+  if(e.key==='Escape')setFull(false);
+});
+$('home').onclick=()=>{location.hash='home'};
+addEventListener('hashchange',route);
+$('next').onclick=()=>go(1);$('prev').onclick=()=>go(-1);
+addEventListener('keydown',e=>{if(main.hidden||e.target.id==='num')return;if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)});
+let x=null;
+book.onpointerdown=e=>x=e.clientX;
+book.onpointercancel=()=>x=null;
+book.onpointerup=e=>{
+  if(x===null)return;
+  const dx=e.clientX-x,r=book.getBoundingClientRect();x=null;
+  if(Math.abs(dx)>40)go(dx<0?1:-1);
+  else go(e.clientX-r.left<r.width*(spread?.5:.3)?-1:1);
+};
+['copy','cut','contextmenu','dragstart','selectstart'].forEach(t=>document.addEventListener(t,e=>e.preventDefault()));
+addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&['a','c','p','s','u'].includes(e.key.toLowerCase()))e.preventDefault()});
+let timer;addEventListener('resize',()=>{clearTimeout(timer);timer=setTimeout(()=>{if(!main.hidden)layout()},200)});
+const fonts=Promise.all(['400 16px "EB Garamond"','600 16px "Cormorant Garamond"','400 16px "Noto Serif Tamil"'].map(f=>document.fonts.load(f,'aஅ'))).catch(()=>{});
+Promise.race([fonts,new Promise(r=>setTimeout(r,1500))]).then(route);
 </script>
 </body>
 </html>

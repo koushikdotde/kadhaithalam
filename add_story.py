@@ -151,14 +151,14 @@ def main():
         except Exception as e:
             return messagebox.showerror("Not saved", str(e))
         refresh()
-        # push(f"Book: {t}")
+        push(f"Book: {t}")
 
     def on_delete():
         b = selected()
         if b and messagebox.askyesno("Delete", f"Delete '{b['title']}'?"):
             delete(b["id"])
             refresh()
-            # push(f"Delete: {b['title']}")
+            push(f"Delete: {b['title']}")
 
     tk.Button(win, text="Open story from .txt file", command=open_txt).pack()
     tk.Label(win, text="Story: blank line between paragraphs. Start a chapter line with ##").pack(anchor="w", padx=10)
